@@ -1,0 +1,42 @@
+{
+  "total_seconds": 52.50409293174744,
+  "per_experiment_seconds": {
+    "main": 14.641525745391846,
+    "gap": 3.0522611141204834,
+    "ablation": 13.101375341415405,
+    "sensitivity": 13.049180746078491,
+    "stress": 8.65850567817688
+  },
+  "n_machines_main": 28,
+  "config": {
+    "n_seeds": 5,
+    "threshold_grid": 24,
+    "n_windows": 8,
+    "simulator": {
+      "lam_d_per_hour": 0.5,
+      "T_lead_mean_s": 300.0,
+      "T_lead_cv": 0.3,
+      "T_act_mean_s": 120.0,
+      "T_act_cv": 0.3,
+      "D_out_hours": 0.25,
+      "q_osc": 0.1,
+      "D_sp_hours": 0.01,
+      "drift_rate": 0.15
+    },
+    "cost": {
+      "C_out": 1000.0,
+      "C_sp": 1.0
+    },
+    "reliability": {
+      "pfd_target": 0.01
+    },
+    "max_test_len": 6000
+  },
+  "gap_mean": 0.01891790983111848,
+  "gap_std": 0.018649075232610342,
+  "versions": {
+    "python": "3.10.12",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3"
+  }
+}

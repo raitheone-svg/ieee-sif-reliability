@@ -1,0 +1,40 @@
+# Base configuration for the SIF closed-loop reliability experiments.
+seed: 42
+n_seeds: 5
+
+data:
+  smd_root: data/raw/ServerMachineDataset   # overridden by --smd-root at runtime
+  cadence_seconds: 60        # SMD sampling cadence (1 minute)
+  val_frac: 0.2              # time-aware validation tail (fit nothing on test)
+  max_train_len: 6000        # stride-subsample long series for tractable runs
+  max_test_len: 6000
+  machines: all              # 'all' or a list like [machine-1-1, machine-1-2]
+
+detector:
+  type: pca
+  n_components: 10
+  threshold_grid: 24         # number of quantile thresholds swept
+
+simulator:
+  lam_d_per_hour: 0.5        # demand (needed scale-out) arrival rate
+  T_lead_mean_s: 300.0       # lead time from incipient condition to SLO breach
+  T_lead_cv: 0.30
+  T_act_mean_s: 120.0        # actuation / provisioning delay
+  T_act_cv: 0.30
+  D_out_hours: 0.25           # outage duration per unprotected demand
+  q_osc: 0.10                # P(spurious action -> disruptive oscillation)
+  D_sp_hours: 0.01           # disruption duration per oscillation-inducing trip
+  drift_rate: 0.15           # covariate-shift growth across the test stream
+
+cost:
+  C_out: 1000.0              # cost per downtime hour
+  C_sp: 1.0                  # cost per spurious action
+
+reliability:
+  pfd_target: 0.01           # PFD target (upper band of SIL-2 structure)
+
+dhi:
+  n_windows: 8              # drift-monitoring windows over the test stream
+  psi_bins: 10
+  retrain_dhi_threshold: 0.30
+  rul_horizon_windows: 2
